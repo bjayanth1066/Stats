@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistics — Complete Revision Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --ink: #1a1a2e;
+    --ink2: #2d2d4e;
+    --muted: #6b7280;
+    --paper: #faf9f7;
+    --white: #ffffff;
+    --blue: #1e40af;
+    --blue-light: #dbeafe;
+    --blue-mid: #93c5fd;
+    --green: #065f46;
+    --green-light: #d1fae5;
+    --green-mid: #6ee7b7;
+    --red: #991b1b;
+    --red-light: #fee2e2;
+    --amber: #92400e;
+    --amber-light: #fef3c7;
+    --purple: #4c1d95;
+    --purple-light: #ede9fe;
+    --teal: #134e4a;
+    --teal-light: #ccfbf1;
+    --border: #e5e7eb;
+    --accent: #3b82f6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* COVER PAGE */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+  }
+  .cover-badge {
+    background: rgba(59,130,246,0.2);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: #93c5fd;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .cover h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .cover h1 span { color: #60a5fa; }
+  .cover-sub {
+    font-size: 20px;
+    color: #93c5fd;
+    font-weight: 300;
+    margin-bottom: 48px;
+    letter-spacing: 1px;
+  }
+  .cover-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    max-width: 700px;
+    margin-bottom: 60px;
+  }
+  .cover-topic {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #e2e8f0;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .cover-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+    margin: 0 auto 32px;
+  }
+  .cover-note {
+    color: #64748b;
+    font-size: 13px;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* CHAPTER HEADERS */
+  .chapter-header {
+    padding: 48px 0 32px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .chapter-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .chapter-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .chapter-desc {
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 12px;
+    font-weight: 300;
+  }
+
+  /* SECTION HEADERS */
+  h2 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 48px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink2);
+    margin: 32px 0 12px;
+  }
+  h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 24px 0 8px;
+  }
+
+  p { margin-bottom: 12px; }
+
+  /* DEFINITION BOXES */
+  .def-box {
+    border-left: 4px solid var(--accent);
+    background: var(--blue-light);
+    padding: 20px 24px;
+    border-radius: 0 10px 10px 0;
+    margin: 20px 0;
+  }
+  .def-box .def-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .def-box .def-text {
+    font-size: 15px;
+    color: var(--ink2);
+    font-weight: 400;
+  }
+
+  /* FORMULA BOXES */
+  .formula {
+    background: var(--ink);
+    color: #f8fafc;
+    padding: 20px 28px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+  }
+  .formula::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4);
+  }
+  .formula .formula-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 8px;
+  }
+  .formula .formula-main {
+    font-size: 20px;
+    font-weight: 600;
+    color: #60a5fa;
+  }
+  .formula .formula-where {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 10px;
+    text-align: left;
+    line-height: 1.8;
+  }
+
+  /* CONCEPT CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card-blue { border-top: 3px solid #3b82f6; }
+  .card-green { border-top: 3px solid #10b981; }
+  .card-red { border-top: 3px solid #ef4444; }
+  .card-amber { border-top: 3px solid #f59e0b; }
+  .card-purple { border-top: 3px solid #8b5cf6; }
+  .card-teal { border-top: 3px solid #14b8a6; }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .card-blue .card-title { color: #1d4ed8; }
+  .card-green .card-title { color: #065f46; }
+  .card-red .card-title { color: #991b1b; }
+  .card-amber .card-title { color: #92400e; }
+  .card-purple .card-title { color: #4c1d95; }
+  .card-teal .card-title { color: #134e4a; }
+  .card-body { font-size: 14px; color: var(--ink2); line-height: 1.6; }
+
+  /* TABLES */
+  .tbl-wrap { overflow-x: auto; margin: 20px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    background: var(--ink);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f9fafb; }
+  tr:last-child td { border-bottom: none; }
+
+  /* HIGHLIGHT BOXES */
+  .insight {
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .insight-blue { background: var(--blue-light); color: var(--blue); border: 1px solid #bfdbfe; }
+  .insight-green { background: var(--green-light); color: var(--green); border: 1px solid #a7f3d0; }
+  .insight-amber { background: var(--amber-light); color: var(--amber); border: 1px solid #fde68a; }
+  .insight-red { background: var(--red-light); color: var(--red); border: 1px solid #fecaca; }
+  .insight-purple { background: var(--purple-light); color: var(--purple); border: 1px solid #ddd6fe; }
+  .insight strong { font-weight: 700; }
+
+  /* STEP BOXES */
+  .steps { margin: 20px 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: var(--ink);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .step-content { flex: 1; padding-top: 4px; }
+  .step-title { font-weight: 600; font-size: 15px; color: var(--ink); }
+  .step-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* EXAM QUESTIONS */
+  .exam-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 32px 0;
+  }
+  .exam-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .exam-badge {
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .badge-5 { background: #dbeafe; color: #1e40af; }
+  .badge-10 { background: #ede9fe; color: #4c1d95; }
+  .exam-q {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .exam-q-text {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .exam-ans-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #10b981;
+    margin-bottom: 8px;
+  }
+  .exam-ans {
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.7;
+  }
+
+  /* WORKED EXAMPLE */
+  .worked {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    padding: 28px;
+    margin: 24px 0;
+  }
+  .worked-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #0369a1;
+    margin-bottom: 16px;
+  }
+  .worked-step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .worked-step-label {
+    font-weight: 700;
+    color: #0369a1;
+    min-width: 80px;
+  }
+
+  /* COMPARISON TABLE special */
+  .comp-table th:first-child { width: 25%; }
+  .yes-cell { color: #065f46; font-weight: 600; }
+  .no-cell { color: #991b1b; }
+
+  /* PAGE BREAK */
+  .page-break { page-break-before: always; }
+
+  /* DISTRIBUTION VISUAL */
+  .dist-visual {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0;
+    height: 80px;
+    margin: 16px auto;
+    max-width: 400px;
+  }
+  .dist-bar {
+    background: var(--blue-light);
+    border-top: 2px solid var(--accent);
+    flex: 1;
+    transition: height 0.3s;
+  }
+  .dist-bar.reject { background: #fee2e2; border-top-color: #ef4444; }
+
+  /* QUICK REFERENCE */
+  .qr-box {
+    background: var(--ink);
+    color: white;
+    border-radius: 12px;
+    padding: 28px;
+    margin: 24px 0;
+  }
+  .qr-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #60a5fa;
+    margin-bottom: 16px;
+  }
+  .qr-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px;
+    align-items: center;
+  }
+  .qr-row:last-child { border-bottom: none; }
+  .qr-key { color: #94a3b8; }
+  .qr-val { font-family: 'JetBrains Mono', monospace; color: #60a5fa; font-weight: 600; }
+
+  /* STORY CALLOUT */
+  .story {
+    border-left: 4px solid #f59e0b;
+    background: var(--amber-light);
+    padding: 20px 24px;
+    border-radius: 0 10px 10px 0;
+    margin: 20px 0;
+    font-style: italic;
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px;
+    color: var(--amber);
+    line-height: 1.6;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    margin: 40px 0;
+  }
+  .toc-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--border);
+    font-size: 15px;
+  }
+  .toc-item:last-child { border-bottom: none; }
+  .toc-num { color: var(--accent); font-weight: 700; min-width: 32px; font-family: 'JetBrains Mono', monospace; }
+  .toc-name { flex: 1; color: var(--ink2); }
+  .toc-mark { color: var(--muted); font-size: 12px; }
+
+  /* ERROR TABLE */
+  .error-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .error-box {
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .error-box h4 { font-size: 16px; margin-bottom: 8px; }
+  .error-box p { font-size: 13px; margin: 0; }
+  .error-t1 { background: #fee2e2; border: 1px solid #fca5a5; }
+  .error-t1 h4 { color: #991b1b; }
+  .error-t1 p { color: #b91c1c; }
+  .error-t2 { background: #fef3c7; border: 1px solid #fde68a; }
+  .error-t2 h4 { color: #92400e; }
+  .error-t2 p { color: #b45309; }
+
+  /* PRINT */
+  @media print {
+    body { background: white; }
+    .cover { min-height: auto; padding: 80px 40px; }
+    .container { padding: 40px; }
+  }
+
+  /* CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .chip-blue { background: var(--blue-light); color: var(--blue); }
+  .chip-green { background: var(--green-light); color: var(--green); }
+  .chip-red { background: var(--red-light); color: var(--red); }
+  .chip-amber { background: var(--amber-light); color: var(--amber); }
+
+  .spacer { height: 32px; }
+  .big-spacer { height: 64px; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">Complete Revision Guide</div>
+  <h1>Business <span>Statistics</span></h1>
+  <div class="cover-sub">Hypothesis Testing · Regression · Correlation · ANOVA · Chi-Square</div>
+  <div class="cover-divider"></div>
+  <div class="cover-topics">
+    <div class="cover-topic">Sampling Distribution</div>
+    <div class="cover-topic">Z-Test</div>
+    <div class="cover-topic">t-Test (One, Two, Paired)</div>
+    <div class="cover-topic">Type I &amp; II Errors</div>
+    <div class="cover-topic">Critical Region</div>
+    <div class="cover-topic">Pearson's r</div>
+    <div class="cover-topic">Spearman's ρ</div>
+    <div class="cover-topic">Regression Lines</div>
+    <div class="cover-topic">One-Way ANOVA</div>
+    <div class="cover-topic">Chi-Square Test</div>
+  </div>
+  <div class="cover-divider"></div>
+  <div class="cover-note">Includes 5-mark and 10-mark exam questions with model answers</div>
+</div>
+
+<div class="container">
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-title">Table of Contents</div>
+  <div class="toc-item"><span class="toc-num">01</span><span class="toc-name">Correlation — Pearson &amp; Spearman</span><span class="toc-mark">Definitions · Formulas · Examples</span></div>
+  <div class="toc-item"><span class="toc-num">02</span><span class="toc-name">Regression Analysis</span><span class="toc-mark">Y on X · X on Y · Prediction</span></div>
+  <div class="toc-item"><span class="toc-num">03</span><span class="toc-name">Sampling Distribution &amp; Hypothesis Testing</span><span class="toc-mark">Core Theory</span></div>
+  <div class="toc-item"><span class="toc-num">04</span><span class="toc-name">Z-Test — Large Samples</span><span class="toc-mark">Means · Proportions</span></div>
+  <div class="toc-item"><span class="toc-num">05</span><span class="toc-name">t-Test — Small Samples</span><span class="toc-mark">One · Two · Paired</span></div>
+  <div class="toc-item"><span class="toc-num">06</span><span class="toc-name">One-Way ANOVA</span><span class="toc-mark">F-ratio · ANOVA Table</span></div>
+  <div class="toc-item"><span class="toc-num">07</span><span class="toc-name">Chi-Square Test</span><span class="toc-mark">Goodness of Fit · Independence</span></div>
+  <div class="toc-item"><span class="toc-num">08</span><span class="toc-name">Exam Questions — 5 Markers</span><span class="toc-mark">With Model Answers</span></div>
+  <div class="toc-item"><span class="toc-num">09</span><span class="toc-name">Exam Questions — 10 Markers</span><span class="toc-mark">With Model Answers</span></div>
+  <div class="toc-item"><span class="toc-num">10</span><span class="toc-name">Quick Reference Card</span><span class="toc-mark">All formulas at a glance</span></div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CHAPTER 1: CORRELATION -->
+<!-- ═══════════════════════════════════════ -->
+<div class="chapter-header">
+  <div class="chapter-number">Chapter 01</div>
+  <div class="chapter-title">Correlation</div>
+  <div class="chapter-desc">Measuring the direction and strength of relationship between two variables</div>
+</div>
+
+<div class="story">"Do students who study more get higher marks? Does rainfall affect crop yield? Correlation answers: not just yes or no — but how strongly and in which direction."</div>
+
+<h2>Pearson's Correlation (r)</h2>
+
+<div class="def-box">
+  <div class="def-label">Definition</div>
+  <div class="def-text">Karl Pearson's coefficient of correlation (r) measures the <strong>degree and direction of linear relationship</strong> between two quantitative variables. It always lies between −1 and +1.</div>
+</div>
+
+<div class="formula">
+  <div class="formula-label">Pearson's r</div>
+  <div class="formula-main">r = Σ(x−x̄)(y−ȳ) / √[Σ(x−x̄)² × Σ(y−ȳ)²]</div>
+  <div class="formula-where">
+    x̄ = mean of X &nbsp;|&nbsp; ȳ = mean of Y<br>
+    Numerator = covariance (how much X and Y move together)<br>
+    Denominator = maximum possible covariance (the ceiling)
+  </div>
+</div>
+
+<div class="card-grid">
+  <div class="card card-blue">
+    <div class="card-title">r = +1</div>
+    <div class="card-body">Perfect positive correlation. Both variables move together exactly.</div>
+  </div>
+  <div class="card card-red">
+    <div class="card-title">r = −1</div>
+    <div class="card-body">Perfect negative correlation. One rises while the other falls exactly.</div>
+  </div>
+  <div class="card card-amber">
+    <div class="card-title">r = 0</div>
+    <div class="card-body">No linear correlation. Variables do not move together linearly.</div>
+  </div>
+  <div class="card card-green">
+    <div class="card-title">|r| &gt; 0.7</div>
+    <div class="card-body">Strong correlation. |r| 0.4–0.7 = moderate. |r| &lt; 0.4 = weak.</div>
+  </div>
+</div>
+
+<div class="insight insight-blue"><strong>Why divide by the denominator?</strong> The denominator is the maximum possible covariance. Dividing by it converts the raw co-movement into a fraction — what proportion of the maximum possible relationship exists. This is why r is always between −1 and +1.</div>
+
+<h3>Step-by-step worked example</h3>
+<div class="worked">
+  <div class="worked-title">Example: Study hours (X) vs Exam score (Y)</div>
+  <p style="font-size:13px;color:#0369a1;margin-bottom:16px;">Data: A(2,50) B(4,65) C(6,75) D(8,90) &nbsp;|&nbsp; x̄=5, ȳ=70</p>
+  <div class="worked-step"><div class="worked-step-label">Step 1</div><div>Compute (x−x̄): −3, −1, +1, +3 &nbsp;|&nbsp; Compute (y−ȳ): −20, −5, +5, +20</div></div>
+  <div class="worked-step"><div class="worked-step-label">Step 2</div><div>Σ(x−x̄)(y−ȳ) = 60+5+5+60 = <strong>130</strong></div></div>
+  <div class="worked-step"><div class="worked-step-label">Step 3</div><div>Σ(x−x̄)² = 9+1+1+9 = 20 &nbsp;|&nbsp; Σ(y−ȳ)² = 400+25+25+400 = 850</div></div>
+  <div class="worked-step"><div class="worked-step-label">Step 4</div><div>r = 130 / √(20×850) = 130 / √17000 = 130/130.38 = <strong>0.997</strong></div></div>
+  <div class="insight insight-green" style="margin-top:12px;font-size:13px;"><strong>Conclusion:</strong> r = 0.997 — near-perfect positive correlation. Students who study more score significantly higher.</div>
+</div>
+
+<h2>Spearman's Rank Correlation (ρ)</h2>
+
+<div class="def-box">
+  <div class="def-label">Definition</div>
+  <div class="def-text">Spearman's ρ is a <strong>non-parametric</strong> measure used when data is ranked or when the relationship is non-linear. It converts data to ranks first, neutralising the effect of outliers.</div>
+</div>
+
+<div class="formula">
+  <div class="formula-label">Spearman's ρ</div>
+  <div class="formula-main">ρ = 1 − (6Σd²) / (n(n²−1))</div>
+  <div class="formula-where">
+    d = difference between ranks of X and Y for each observation<br>
+    n = number of pairs<br>
+    Tied ranks: average the positions they would have occupied
+  </div>
+</div>
+
+<div class="insight insight-amber"><strong>Tied ranks rule:</strong> If two values tie for ranks 4 and 5, both get rank 4.5. The next value gets rank 6. This applies to both X and Y separately.</div>
+
+<div class="card-grid">
+  <div class="card card-blue">
+    <div class="card-title">When to use Spearman</div>
+    <div class="card-body">Use when data is ranked/ordinal, when relationship is non-linear, or when outliers are present. Pearson fails in these cases.</div>
+  </div>
+  <div class="card card-green">
+    <div class="card-title">When to use Pearson</div>
+    <div class="card-body">Use when both variables are quantitative, data is approximately normal, and relationship appears linear.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CHAPTER 2: REGRESSION -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="chapter-header">
+  <div class="chapter-number">Chapter 02</div>
+  <div class="chapter-title">Regression Analysis</div>
+  <div class="chapter-desc">Predicting one variable from another using the best-fit line</div>
+</div>
+
+<div class="story">"Correlation asks: are they related? Regression asks: given X, what is Y? The direction of prediction determines which line to use."</div>
+
+<div class="card-grid">
+  <div class="card card-green">
+    <div class="card-title">Y on X — predict Y</div>
+    <div class="card-body"><strong>Use when X is known, predict Y.</strong><br>Minimises vertical (Y-direction) errors.<br><br>Y − ȳ = byx (X − x̄)</div>
+  </div>
+  <div class="card card-blue">
+    <div class="card-title">X on Y — predict X</div>
+    <div class="card-body"><strong>Use when Y is known, predict X.</strong><br>Minimises horizontal (X-direction) errors.<br><br>X − x̄ = bxy (Y − ȳ)</div>
+  </div>
+</div>
+
+<div class="insight insight-red"><strong>Critical rule:</strong> You cannot use Y on X to predict X by simply rearranging the equation. The two lines minimise different errors. They are mathematically distinct. Using the wrong line gives wrong predictions.</div>
+
+<h2>Regression Coefficients</h2>
+
+<div class="formula">
+  <div class="formula-label">byx — slope of Y on X</div>
+  <div class="formula-main">byx = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)² = r × (σy/σx)</div>
+</div>
+
+<div class="formula">
+  <div class="formula-label">bxy — slope of X on Y</div>
+  <div class="formula-main">bxy = Σ(x−x̄)(y−ȳ) / Σ(y−ȳ)² = r × (σx/σy)</div>
+</div>
+
+<div class="qr-box">
+  <div class="qr-title">Key Relationships — Must Know</div>
+  <div class="qr-row"><div class="qr-key">byx × bxy</div><div class="qr-val">= r²</div></div>
+  <div class="qr-row"><div class="qr-key">r = √(byx × bxy)</div><div class="qr-val">Both must have same sign as r</div></div>
+  <div class="qr-row"><div class="qr-key">Both lines pass through</div><div class="qr-val">(x̄, ȳ) always</div></div>
+  <div class="qr-row"><div class="qr-key">When r = ±1</div><div class="qr-val">Both lines are identical</div></div>
+  <div class="qr-row"><div class="qr-key">When r = 0</div><div class="qr-val">Lines are perpendicular</div></div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CHAPTER 3: HYPOTHESIS TESTING THEORY -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="chapter-header">
+  <div class="chapter-number">Chapter 03</div>
+  <div class="chapter-title">Hypothesis Testing</div>
+  <div class="chapter-desc">The complete framework for making decisions from sample data</div>
+</div>
+
+<div class="story">"You observe something in a sample. You want to know — is this real, or just random chance? Hypothesis testing gives that instinct a rigorous mathematical framework."</div>
+
+<h2>The Core Concepts</h2>
+
+<div class="def-box">
+  <div class="def-label">Null Hypothesis (H₀)</div>
+  <div class="def-text">The conservative, default claim. "Nothing happened. No effect. No difference." Always contains the = sign. Defended until evidence forces rejection. Think: innocent until proven guilty.</div>
+</div>
+
+<div class="def-box">
+  <div class="def-label">Alternative Hypothesis (H₁)</div>
+  <div class="def-text">The challenger claim. What you suspect or want to prove. Contains ≠, &gt;, or &lt; sign. You never prove H₁ directly — you disprove H₀ and H₁ wins by default.</div>
+</div>
+
+<div class="def-box">
+  <div class="def-label">Level of Significance (α)</div>
+  <div class="def-text">The maximum probability of wrongly rejecting a true H₀ that you are willing to accept. Draws the boundary between "normal randomness" and "too suspicious to be luck." Common values: α = 0.05 (5%) and α = 0.01 (1%).</div>
+</div>
+
+<h2>Type I and Type II Errors</h2>
+
+<div class="error-grid">
+  <div class="error-box error-t1">
+    <h4>Type I Error (α)</h4>
+    <p>Rejecting H₀ when it is actually TRUE.<br><br><strong>"Convicting an innocent person."</strong><br><br>False Positive. Probability = α. You control this by setting the significance level.</p>
+  </div>
+  <div class="error-box error-t2">
+    <h4>Type II Error (β)</h4>
+    <p>Failing to reject H₀ when it is actually FALSE.<br><br><strong>"Freeing a guilty person."</strong><br><br>False Negative. Probability = β. Harder to control. Reduced by increasing sample size.</p>
+  </div>
+</div>
+
+<div class="insight insight-amber"><strong>The cruel tradeoff:</strong> Reducing α (stricter threshold) increases β, and vice versa. The only way to reduce both simultaneously is to increase the sample size.</div>
+
+<h2>One-Tail vs Two-Tail Tests</h2>
+
+<div class="tbl-wrap">
+<table>
+  <tr>
+    <th>H₁ sign</th>
+    <th>Test type</th>
+    <th>Critical region</th>
+    <th>Critical value (α=0.05)</th>
+    <th>Keywords in problem</th>
+  </tr>
+  <tr>
+    <td>μ ≠ value</td>
+    <td><strong>Two-tailed</strong></td>
+    <td>Both tails (2.5% each)</td>
+    <td>±1.96</td>
+    <td>"different from", "has changed", "test the claim"</td>
+  </tr>
+  <tr>
+    <td>μ &lt; value</td>
+    <td><strong>Left-tailed</strong></td>
+    <td>Left tail only (5%)</td>
+    <td>−1.645</td>
+    <td>"less than", "decreased", "below", "reduced"</td>
+  </tr>
+  <tr>
+    <td>μ &gt; value</td>
+    <td><strong>Right-tailed</strong></td>
+    <td>Right tail only (5%)</td>
+    <td>+1.645</td>
+    <td>"more than", "increased", "effective", "exceeds"</td>
+  </tr>
+</table>
+</div>
+
+<h2>The 6-Step Procedure</h2>
+<div class="steps">
+  <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">State H₀ and H₁</div><div class="step-desc">Commit to your claims BEFORE the math. Read the problem for direction keywords.</div></div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Set level of significance α</div><div class="step-desc">Usually 0.05 or 0.01. If not given, assume 0.05 and state this assumption.</div></div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Choose the appropriate test</div><div class="step-desc">Z-test (σ known, n≥30) or t-test (σ unknown, n&lt;30) or proportion test or ANOVA or Chi-square.</div></div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Find the critical value</div><div class="step-desc">From Z table, t table, or F table depending on the test. Establishes the rejection boundary.</div></div></div>
+  <div class="step"><div class="step-num">5</div><div class="step-content"><div class="step-title">Compute the test statistic</div><div class="step-desc">Calculate Z, t, F, or χ² from your sample data.</div></div></div>
+  <div class="step"><div class="step-num">6</div><div class="step-content"><div class="step-title">Make decision and conclude</div><div class="step-desc">Compare calculated vs critical. State conclusion in plain English about the original problem.</div></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CHAPTER 4: Z-TEST -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="chapter-header">
+  <div class="chapter-number">Chapter 04</div>
+  <div class="chapter-title">Z-Test — Large Samples</div>
+  <div class="chapter-desc">Testing means and proportions when σ is known and n ≥ 30</div>
+</div>
+
+<div class="card-grid-3">
+  <div class="card card-blue">
+    <div class="card-title">When to use</div>
+    <div class="card-body">σ (population SD) is known AND sample size n ≥ 30.</div>
+  </div>
+  <div class="card card-green">
+    <div class="card-title">Key difference from t</div>
+    <div class="card-body">Uses true σ in denominator. Compares to Z table (±1.96 at 5%).</div>
+  </div>
+  <div class="card card-amber">
+    <div class="card-title">Standard Error</div>
+    <div class="card-body">SE = σ/√n. Larger n → smaller SE → even small gaps become significant.</div>
+  </div>
+</div>
+
+<div class="formula">
+  <div class="formula-label">Z-Test for Means</div>
+  <div class="formula-main">Z = (x̄ − μ₀) ÷ (σ / √n)</div>
+  <div class="formula-where">x̄ = sample mean &nbsp;|&nbsp; μ₀ = claimed population mean &nbsp;|&nbsp; σ = population SD &nbsp;|&nbsp; n = sample size</div>
+</div>
+
+<div class="formula">
+  <div class="formula-label">Z-Test for Proportions</div>
+  <div class="formula-main">Z = (p̂ − p₀) ÷ √(p₀q₀/n)</div>
+  <div class="formula-where">p̂ = sample proportion &nbsp;|&nbsp; p₀ = claimed proportion &nbsp;|&nbsp; q₀ = 1 − p₀</div>
+</div>
+
+<div class="insight insight-red"><strong>Common trap:</strong> If the problem gives <em>variance</em> instead of SD, take the square root first. Variance = σ². Always use σ (not σ²) in the formula.</div>
+
+<div class="worked">
+  <div class="worked-title">Worked Example — Z-Test for Means</div>
+  <p style="font-size:13px;color:#0369a1;margin-bottom:12px;">A school claims μ=70. Sample of 50 gives x̄=67, σ=15. Test at 5%.</p>
+  <div class="worked-step"><div class="worked-step-label">H₀ / H₁</div><div>H₀: μ=70 &nbsp;|&nbsp; H₁: μ≠70 &nbsp;|&nbsp; Two-tailed (no direction given)</div></div>
+  <div class="worked-step"><div class="worked-step-label">Critical</div><div>Z critical = ±1.96 (α=0.05, two-tailed, from Z table)</div></div>
+  <div class="worked-step"><div class="worked-step-label">SE</div><div>σ/√n = 15/√50 = 15/7.071 = 2.121</div></div>
+  <div class="worked-step"><div class="worked-step-label">Z calc</div><div>(67−70)/2.121 = −3/2.121 = <strong>−1.414</strong></div></div>
+  <div class="worked-step"><div class="worked-step-label">Decision</div><div>|−1.414| = 1.414 &lt; 1.96 → <strong>Fail to reject H₀</strong>. Insufficient evidence to reject school's claim.</div></div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CHAPTER 5: T-TEST -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="chapter-header">
+  <div class="chapter-number">Chapter 05</div>
+  <div class="chapter-title">t-Test — Small Samples</div>
+  <div class="chapter-desc">Testing means when σ is unknown and n &lt; 30</div>
+</div>
+
+<div class="story">"You want to test a drug on 15 patients. You don't know the population SD. Nobody does. The t-test was created for exactly this situation — using the sample's own spread as an estimate."</div>
+
+<h2>One-Sample t-Test</h2>
+
+<div class="formula">
+  <div class="formula-label">One-Sample t-Test</div>
+  <div class="formula-main">t = (x̄ − μ₀) ÷ (s / √n) &nbsp;&nbsp;|&nbsp;&nbsp; df = n − 1</div>
+  <div class="formula-where">s = sample SD = √[Σ(x−x̄)² ÷ (n−1)] &nbsp;|&nbsp; SE = s/√n (NOT s/√(n−1))</div>
+</div>
+
+<div class="insight insight-red"><strong>Critical SE rule:</strong> SE = s/√n always. Dividing by √(n−1) is a common error. The n−1 belongs inside the s formula only. Once s is computed, always divide by √n.</div>
+
+<h2>Two-Sample t-Test</h2>
+
+<div class="def-box">
+  <div class="def-label">When to use</div>
+  <div class="def-text">Two independent groups. Comparing their means. Uses pooled variance to combine spread from both groups.</div>
+</div>
+
+<div class="formula">
+  <div class="formula-label">Two-Sample t-Test</div>
+  <div class="formula-main">t = (x̄₁ − x̄₂) ÷ [Sp × √(1/n₁ + 1/n₂)] &nbsp;&nbsp;|&nbsp;&nbsp; df = n₁+n₂−2</div>
+  <div class="formula-where">Sp = √[((n₁−1)s₁² + (n₂−1)s₂²) ÷ (n₁+n₂−2)] &nbsp;←&nbsp; Pooled SD</div>
+</div>
+
+<h2>Paired t-Test</h2>
+
+<div class="def-box">
+  <div class="def-label">When to use</div>
+  <div class="def-text">Same subjects measured twice (before/after). Compute d = After − Before for each pair. Then run a one-sample t-test on d. H₀: μd = 0.</div>
+</div>
+
+<div class="formula">
+  <div class="formula-label">Paired t-Test</div>
+  <div class="formula-main">t = d̄ ÷ (Sd / √n) &nbsp;&nbsp;|&nbsp;&nbsp; df = n − 1</div>
+  <div class="formula-where">d̄ = mean of differences &nbsp;|&nbsp; Sd = SD of differences &nbsp;|&nbsp; n = number of pairs</div>
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <tr><th>Feature</th><th>One-Sample</th><th>Two-Sample</th><th>Paired</th></tr>
+  <tr><td>Groups</td><td>1 group vs claim</td><td>2 independent groups</td><td>Same group, tested twice</td></tr>
+  <tr><td>H₀</td><td>μ = value</td><td>μ₁ = μ₂</td><td>μd = 0</td></tr>
+  <tr><td>Numerator</td><td>x̄ − μ₀</td><td>x̄₁ − x̄₂</td><td>d̄ − 0</td></tr>
+  <tr><td>df</td><td>n−1</td><td>n₁+n₂−2</td><td>n−1 (pairs)</td></tr>
+  <tr><td>Key word in problem</td><td>"Is mean..."</td><td>"Do groups differ"</td><td>"Before vs after"</td></tr>
+</table>
+</div>
+
+<h2>Rejection Conditions — All Three Tests</h2>
+<div class="card-grid-3">
+  <div class="card card-red">
+    <div class="card-title">Right-tailed</div>
+    <div class="card-body">Reject H₀ if <strong>t calc &gt; +t critical</strong><br>Accept if t calc ≤ +t critical</div>
+  </div>
+  <div class="card card-blue">
+    <div class="card-title">Left-tailed</div>
+    <div class="card-body">Reject H₀ if <strong>t calc &lt; −t critical</strong><br>Accept if t calc ≥ −t critical</div>
+  </div>
+  <div class="card card-purple">
+    <div class="card-title">Two-tailed</div>
+    <div class="card-body">Reject H₀ if <strong>|t calc| &gt; t critical</strong><br>Drop the sign. Use absolute value.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CHAPTER 6: ANOVA -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="chapter-header">
+  <div class="chapter-number">Chapter 06</div>
+  <div class="chapter-title">One-Way ANOVA</div>
+  <div class="chapter-desc">Comparing means of three or more groups simultaneously</div>
+</div>
+
+<div class="story">"Why not just run multiple t-tests? Each t-test has a 5% error chance. Three groups → 3 t-tests → error builds to ~14%. ANOVA tests all groups in one shot. Error stays at exactly 5%."</div>
+
+<div class="def-box">
+  <div class="def-label">Core Idea</div>
+  <div class="def-text">ANOVA compares variance <em>between groups</em> vs variance <em>within groups</em>. If groups are truly different, between-group variance will be much larger than within-group variance. The F ratio captures this.</div>
+</div>
+
+<div class="formula">
+  <div class="formula-label">F Ratio</div>
+  <div class="formula-main">F = MSC / MSE &nbsp;&nbsp;=&nbsp;&nbsp; (Between-group variance) / (Within-group variance)</div>
+  <div class="formula-where">F close to 1 → groups are similar → accept H₀<br>F much larger than 1 → groups differ significantly → reject H₀</div>
+</div>
+
+<h2>Shortcut Formulas (Your Professor's Method)</h2>
+
+<div class="qr-box">
+  <div class="qr-title">Step-by-step computation sequence</div>
+  <div class="qr-row"><div class="qr-key">Step 1: Correction Factor</div><div class="qr-val">CF = T² / N</div></div>
+  <div class="qr-row"><div class="qr-key">Step 2: SSC (Between)</div><div class="qr-val">Σ(col total)²/n − CF</div></div>
+  <div class="qr-row"><div class="qr-key">Step 3: SST (Total)</div><div class="qr-val">Σ(every value²) − CF</div></div>
+  <div class="qr-row"><div class="qr-key">Step 4: SSE (Within)</div><div class="qr-val">SST − SSC (never compute directly)</div></div>
+  <div class="qr-row"><div class="qr-key">Step 5: df between</div><div class="qr-val">c − 1</div></div>
+  <div class="qr-row"><div class="qr-key">Step 6: df within</div><div class="qr-val">c(r−1) if equal groups, N−c if unequal</div></div>
+  <div class="qr-row"><div class="qr-key">Step 7: MSC &amp; MSE</div><div class="qr-val">SSC/(c−1) and SSE/df_within</div></div>
+  <div class="qr-row"><div class="qr-key">Step 8: F</div><div class="qr-val">MSC / MSE</div></div>
+</div>
+
+<h3>ANOVA Table Format</h3>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Source</th><th>SS</th><th>df</th><th>MS = SS/df</th><th>F ratio</th></tr>
+  <tr><td><strong>Between (SSC)</strong></td><td>SSC</td><td>c−1</td><td>MSC = SSC/(c−1)</td><td rowspan="2" style="vertical-align:middle;text-align:center;font-size:18px;font-weight:700;color:#1e40af;">F = MSC/MSE</td></tr>
+  <tr><td><strong>Within (SSE)</strong></td><td>SSE</td><td>c(r−1)</td><td>MSE = SSE/c(r−1)</td></tr>
+  <tr><td><strong>Total</strong></td><td>SST</td><td>N−1</td><td>—</td><td>—</td></tr>
+</table>
+</div>
+
+<div class="insight insight-green"><strong>Verify:</strong> SSC + SSE = SST always. If not, recheck your calculations. This is your built-in error detector.</div>
+
+<div class="card-grid">
+  <div class="card card-blue">
+    <div class="card-title">H₀ for ANOVA</div>
+    <div class="card-body">H₀: μ₁ = μ₂ = μ₃ = ... = μk<br>All group means are equal.</div>
+  </div>
+  <div class="card card-red">
+    <div class="card-title">H₁ for ANOVA</div>
+    <div class="card-body">H₁: At least one group mean differs from the rest.<br>NOT "all are different" — just at least one.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CHAPTER 7: CHI-SQUARE -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="chapter-header">
+  <div class="chapter-number">Chapter 07</div>
+  <div class="chapter-title">Chi-Square Test</div>
+  <div class="chapter-desc">Testing frequencies and independence for categorical data</div>
+</div>
+
+<div class="story">"Every test so far worked with numbers — means, scores. Chi-square works with counts. How many people prefer brand A? Is gender related to purchase behaviour? Chi-square is the answer."</div>
+
+<div class="formula">
+  <div class="formula-label">Chi-Square Statistic</div>
+  <div class="formula-main">χ² = Σ (O − E)² / E</div>
+  <div class="formula-where">O = Observed frequency &nbsp;|&nbsp; E = Expected frequency<br>Sum over ALL categories/cells. Always right-tailed. χ² cannot be negative.</div>
+</div>
+
+<div class="card-grid">
+  <div class="card card-blue">
+    <div class="card-title">Type 1: Goodness of Fit</div>
+    <div class="card-body"><strong>One variable. One row of counts.</strong><br>Does your data fit a claimed distribution?<br><br>E = Total × claimed proportion<br>df = k − 1 (k = categories)<br><br>H₀: Data fits distribution</div>
+  </div>
+  <div class="card card-green">
+    <div class="card-title">Type 2: Independence</div>
+    <div class="card-body"><strong>Two variables. Rows × Columns table.</strong><br>Are the two variables related?<br><br>E = (Row total × Col total) / Grand total<br>df = (r−1)(c−1)<br><br>H₀: Variables are independent</div>
+  </div>
+</div>
+
+<div class="insight insight-blue"><strong>Verification checks for Goodness of Fit:</strong> (1) ΣO = ΣE = total observations. (2) Σ(O−E) = 0. These must hold. If they don't, recheck your expected values.</div>
+
+<div class="insight insight-amber"><strong>Pattern in 2×2 tables:</strong> All four (O−E) values have the same absolute value. This is always true for a 2×2 contingency table. Use it to verify your E calculations.</div>
+
+<div class="tbl-wrap">
+<table>
+  <tr><th>Feature</th><th>Goodness of Fit</th><th>Independence</th></tr>
+  <tr><td>Variables</td><td>One</td><td>Two</td></tr>
+  <tr><td>Finding E</td><td>Total × claimed proportion</td><td>(Row total × Col total) ÷ Grand total</td></tr>
+  <tr><td>df</td><td>k − 1</td><td>(r−1)(c−1)</td></tr>
+  <tr><td>H₀</td><td>Data fits distribution</td><td>Variables are independent</td></tr>
+  <tr><td>Critical table</td><td>Chi-square table</td><td>Chi-square table</td></tr>
+  <tr><td>Tail</td><td>Right-tailed only</td><td>Right-tailed only</td></tr>
+</table>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- EXAM QUESTIONS — 5 MARKERS -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="chapter-header">
+  <div class="chapter-number">Chapter 08</div>
+  <div class="chapter-title">5-Mark Questions</div>
+  <div class="chapter-desc">Model answers for short answer and definition questions</div>
+</div>
+
+<div class="exam-section">
+  <div class="exam-header">
+    <div class="exam-badge badge-5">5 Marks</div>
+    <div style="font-size:16px;font-weight:600;">Definitions and Concepts</div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q1. Define the null hypothesis and alternative hypothesis. Explain with an example.</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      <strong>Null Hypothesis (H₀):</strong> A statistical statement that assumes there is no significant difference, no effect, or no relationship between variables. It is the default position, defended until evidence forces rejection. Always contains the = sign. Example: H₀: μ = 70 (the school's average score is 70).<br><br>
+      <strong>Alternative Hypothesis (H₁):</strong> The challenger claim that contradicts H₀. What the researcher suspects or wants to prove. Contains ≠, &gt;, or &lt; sign. Example: H₁: μ ≠ 70 (the average is different from 70).<br><br>
+      The logic follows the court system — H₀ is "innocent until proven guilty." We never prove H₁ directly; we reject H₀ and H₁ wins by default.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q2. Explain Type I and Type II errors in hypothesis testing.</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      <strong>Type I Error (α):</strong> Rejecting H₀ when it is actually true. Called a "false positive." Like convicting an innocent person. Its probability equals α — the level of significance you set. Example: concluding the school's average is NOT 70 when it actually IS 70.<br><br>
+      <strong>Type II Error (β):</strong> Failing to reject H₀ when it is actually false. Called a "false negative." Like freeing a guilty person. Its probability is β. Example: concluding the average IS 70 when it is actually different.<br><br>
+      <strong>Tradeoff:</strong> Reducing Type I error (lowering α) increases Type II error. The only way to reduce both simultaneously is to increase the sample size.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q3. What is level of significance? Why is 5% commonly used?</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      The level of significance (α) is the maximum probability of rejecting a true null hypothesis that a researcher is willing to accept. It defines the boundary between "normal sampling randomness" and "results too extreme to be mere chance."<br><br>
+      Since sample means always differ slightly from the population mean due to sampling variation, α defines how large that gap must be before we stop calling it luck. At α = 0.05, we will only reject H₀ if the result would occur by chance less than 5% of the time under H₀.<br><br>
+      5% is widely used because it balances the risk of error with the practical need to make decisions — it means 95% confidence in the conclusion, which is acceptable for most business and social science research.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q4. Distinguish between Z-test and t-test.</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      <strong>Z-test:</strong> Used when population standard deviation (σ) is known and sample size is large (n ≥ 30). The test statistic is Z = (x̄ − μ) / (σ/√n). Critical values come from the Z table (±1.96 at 5% two-tailed). Does not require degrees of freedom.<br><br>
+      <strong>t-test:</strong> Used when σ is unknown and sample size is small (n &lt; 30). Uses sample standard deviation s as an estimate. The test statistic is t = (x̄ − μ) / (s/√n). Critical values come from the t-distribution table using df = n−1. The t-distribution has fatter tails than the Z distribution to account for extra uncertainty from estimating σ.<br><br>
+      As sample size increases, t-distribution approaches Z-distribution. When n → ∞, t critical value → Z critical value.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q5. What is Pearson's correlation coefficient? State its properties.</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      Pearson's r measures the degree and direction of linear relationship between two quantitative variables. Formula: r = Σ(x−x̄)(y−ȳ) / √[Σ(x−x̄)² × Σ(y−ȳ)²]<br><br>
+      <strong>Properties:</strong> (1) r lies between −1 and +1 always. (2) r = +1 means perfect positive correlation; r = −1 means perfect negative; r = 0 means no linear correlation. (3) r is a pure number — unit-free. (4) The sign indicates direction; the magnitude indicates strength. (5) r is symmetric: correlation of X with Y equals correlation of Y with X.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q6. What is the standard error of the mean? How does sample size affect it?</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      Standard Error (SE) = σ/√n. It measures how much sample means naturally vary around the population mean — the spread of the sampling distribution of x̄.<br><br>
+      It is NOT the same as the population SD (σ). While σ measures how individual values vary, SE measures how sample means vary. SE is always smaller than σ because averaging n values cancels out extremes.<br><br>
+      <strong>Effect of sample size:</strong> As n increases, SE decreases (proportional to 1/√n). With n=4, SE = σ/2. With n=100, SE = σ/10. With n=400, SE = σ/20. Larger samples give more stable, reliable means — so even a small gap from the claimed mean becomes statistically significant. This is why Z = −2.5 (n=400, gap=1) rejected H₀ while Z = −1.414 (n=50, gap=3) did not.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q7. State the differences between one-tailed and two-tailed tests.</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      <strong>Two-tailed test:</strong> H₁ uses ≠. No direction specified. Critical region splits equally on both sides (2.5% each at α=0.05). Critical values: ±1.96. Used when the question asks "is it different?" without specifying higher or lower.<br><br>
+      <strong>One-tailed test:</strong> H₁ uses &gt; (right-tailed) or &lt; (left-tailed). A specific direction is suspected. All α is placed on one side (5% on one side at α=0.05). Critical value: ±1.645. Used when the question asks "is it higher/lower/better/worse?"<br><br>
+      <strong>How to identify from problem:</strong> Words like "effective," "increased," "improved," "exceeds" → right-tailed. Words like "decreased," "reduced," "below" → left-tailed. Words like "different from," "has changed," "test the claim" → two-tailed.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- EXAM QUESTIONS — 10 MARKERS -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="chapter-header">
+  <div class="chapter-number">Chapter 09</div>
+  <div class="chapter-title">10-Mark Questions</div>
+  <div class="chapter-desc">Full worked problems with step-by-step model answers</div>
+</div>
+
+<div class="exam-section">
+  <div class="exam-header">
+    <div class="exam-badge badge-10">10 Marks</div>
+    <div style="font-size:16px;font-weight:600;">Full Worked Problems</div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q1. A sample of 400 items is taken from a normal population with mean 100 and standard deviation 8. The sample mean is 99. Test whether the sample could have come from this population at 5% level of significance.</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      <strong>Given:</strong> n=400, μ₀=100, σ=8, x̄=99, α=0.05<br><br>
+      <strong>Step 1 — Hypotheses:</strong><br>
+      H₀: μ = 100 (sample comes from this population)<br>
+      H₁: μ ≠ 100 (sample does not come from this population) — Two-tailed (no direction specified)<br><br>
+      <strong>Step 2 — Critical value:</strong> Z critical = ±1.96 (α=0.05, two-tailed, from Z table)<br><br>
+      <strong>Step 3 — Compute Z:</strong><br>
+      SE = σ/√n = 8/√400 = 8/20 = 0.4<br>
+      Z = (x̄ − μ₀)/SE = (99 − 100)/0.4 = −1/0.4 = <strong>−2.5</strong><br><br>
+      <strong>Step 4 — Decision:</strong><br>
+      |Z calculated| = 2.5 &gt; Z critical = 1.96<br>
+      <strong>Reject H₀</strong><br><br>
+      <strong>Conclusion:</strong> At 5% level of significance, the sample did NOT come from the specified population. The gap of 1 mark, while small in absolute terms, represents 2.5 standard errors because n=400 makes SE=0.4 (very stable). This is too extreme to attribute to sampling chance.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q2. A soap company claims mean sales of 140 dozens per shop. After an ad campaign, a sample of 26 shops showed mean=147, SD=16. Is the advertisement effective at 5% significance?</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      <strong>Given:</strong> μ₀=140, n=26, x̄=147, s=16, α=0.05. σ unknown, n&lt;30 → t-test<br><br>
+      <strong>Step 1 — Hypotheses:</strong><br>
+      H₀: μ = 140 (advertisement had no effect)<br>
+      H₁: μ &gt; 140 (advertisement increased sales — "effective" implies upward direction) — Right-tailed<br><br>
+      <strong>Step 2 — Critical value:</strong> df = 26−1 = 25 &nbsp;|&nbsp; t critical (df=25, α=0.05, right-tailed) = 1.708<br><br>
+      <strong>Step 3 — Compute t:</strong><br>
+      SE = s/√n = 16/√26 = 16/5.099 = 3.138<br>
+      t = (x̄ − μ₀)/SE = (147 − 140)/3.138 = 7/3.138 = <strong>2.231</strong><br><br>
+      <strong>Step 4 — Decision:</strong><br>
+      t calculated = 2.231 &gt; t critical = 1.708<br>
+      <strong>Reject H₀</strong><br><br>
+      <strong>Conclusion:</strong> At 5% level of significance, the advertisement is effective. The increase from 140 to 147 dozens is statistically significant and cannot be attributed to random sampling variation alone.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q3. The following data gives yields under three seed varieties. Test whether they differ significantly using ANOVA at 5%.<br>A: 20,21,23,16,20 | B: 18,20,17,15,25 | C: 25,28,22,28,32</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      <strong>H₀: μA = μB = μC</strong> (no significant difference in yields)<br>
+      <strong>H₁:</strong> At least one variety differs<br><br>
+      <strong>Computations:</strong><br>
+      ΣXA = 100, ΣXB = 95, ΣXC = 135 &nbsp;|&nbsp; T = 330, N = 15<br>
+      CF = T²/N = 330²/15 = 108900/15 = 7260<br>
+      SSC = (100²/5) + (95²/5) + (135²/5) − 7260 = 2000+1805+3645 − 7260 = 190<br>
+      ΣX² = 2026+1863+3701 = 7590<br>
+      SST = 7590 − 7260 = 330<br>
+      SSE = SST − SSC = 330 − 190 = 140<br><br>
+      <strong>ANOVA Table:</strong><br>
+      Between: SS=190, df=c−1=2, MS=95<br>
+      Within: SS=140, df=c(r−1)=12, MS=11.67<br>
+      F = MSC/MSE = 95/11.67 = <strong>8.14</strong><br><br>
+      <strong>Decision:</strong> F critical (df1=2, df2=12, 5%) = 3.88<br>
+      8.14 &gt; 3.88 → <strong>Reject H₀</strong><br><br>
+      <strong>Conclusion:</strong> Average yields differ significantly among the three seed varieties at 5% level.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q4. A survey of 200 customers shows: Brand A=60, B=50, C=45, D=45. A researcher claims preferences are equally distributed. Test at 5% significance.</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      <strong>H₀:</strong> Preferences are equally distributed (each brand preferred by 25%)<br>
+      <strong>H₁:</strong> Preferences are not equally distributed<br><br>
+      <strong>Expected values:</strong> E = 200/4 = 50 for each brand<br><br>
+      <strong>Chi-square computation:</strong><br>
+      Brand A: (60−50)²/50 = 100/50 = 2.00<br>
+      Brand B: (50−50)²/50 = 0/50 = 0.00<br>
+      Brand C: (45−50)²/50 = 25/50 = 0.50<br>
+      Brand D: (45−50)²/50 = 25/50 = 0.50<br>
+      χ² = 2.00 + 0.00 + 0.50 + 0.50 = <strong>3.00</strong><br><br>
+      <strong>Verification:</strong> ΣO = ΣE = 200 ✓ &nbsp;|&nbsp; Σ(O−E) = 10+0−5−5 = 0 ✓<br><br>
+      <strong>Decision:</strong> df = k−1 = 3 &nbsp;|&nbsp; χ² critical = 7.815<br>
+      3.00 &lt; 7.815 → <strong>Fail to reject H₀</strong><br><br>
+      <strong>Conclusion:</strong> Customer preferences are equally distributed across all four brands at 5% significance level.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q5. Two methods of teaching produced these results. Do the methods differ significantly at 5%?<br>Method A: n₁=10, x̄₁=75, s₁=8 &nbsp;|&nbsp; Method B: n₂=12, x̄₂=70, s₂=6</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      <strong>H₀: μ₁ = μ₂</strong> (both methods produce equal results)<br>
+      <strong>H₁: μ₁ ≠ μ₂</strong> — Two-tailed<br><br>
+      <strong>Pooled SD:</strong><br>
+      Sp² = [(n₁−1)s₁² + (n₂−1)s₂²] / (n₁+n₂−2)<br>
+      = [(9)(64) + (11)(36)] / 20 = [576+396]/20 = 972/20 = 48.6<br>
+      Sp = √48.6 = 6.971<br><br>
+      <strong>SE:</strong><br>
+      SE = Sp × √(1/n₁ + 1/n₂) = 6.971 × √(1/10 + 1/12) = 6.971 × 0.4279 = 2.983<br><br>
+      <strong>t calculated:</strong><br>
+      t = (75 − 70)/2.983 = 5/2.983 = <strong>1.676</strong><br><br>
+      <strong>Decision:</strong> df = n₁+n₂−2 = 20 &nbsp;|&nbsp; t critical (df=20, 5%, two-tailed) = 2.086<br>
+      |1.676| = 1.676 &lt; 2.086 → <strong>Fail to reject H₀</strong><br><br>
+      <strong>Conclusion:</strong> The two teaching methods do not differ significantly at 5% level. The 5-mark difference in means could be due to random sampling variation.
+    </div>
+  </div>
+
+  <div class="exam-q">
+    <div class="exam-q-text">Q6. Explain One-Way ANOVA. State its assumptions, hypotheses, and the F-test procedure. (Theoretical 10-marker)</div>
+    <div class="exam-ans-label">Model Answer</div>
+    <div class="exam-ans">
+      <strong>Introduction:</strong> ANOVA (Analysis of Variance) is a statistical technique to test whether three or more population means are equal simultaneously. It was developed by R.A. Fisher.<br><br>
+      <strong>Why not multiple t-tests?</strong> With k groups, we'd need k(k−1)/2 t-tests. Each test has 5% error probability. Multiple tests accumulate error. ANOVA tests all groups in one test, keeping error at exactly α.<br><br>
+      <strong>Core Logic:</strong> ANOVA compares two types of variation:<br>
+      (1) Between-group variance (SSC): How far are group means from the overall mean? If groups truly differ, this is large.<br>
+      (2) Within-group variance (SSE): How much do values vary inside each group? This is random noise — always present.<br>
+      The F ratio = MSC/MSE. If F is large, between-group variation dominates → groups differ.<br><br>
+      <strong>Hypotheses:</strong><br>
+      H₀: μ₁ = μ₂ = μ₃ = ... = μk (all means equal)<br>
+      H₁: At least one mean differs<br><br>
+      <strong>Assumptions:</strong> (1) Groups are independent. (2) Each population is normally distributed. (3) Population variances are equal (homogeneity of variance). (4) Random sampling.<br><br>
+      <strong>Procedure:</strong> Compute CF=T²/N → SSC → SST → SSE=SST−SSC → Fill ANOVA table → Compute F → Compare to F critical at df1=c−1, df2=c(r−1) → Decision.<br><br>
+      <strong>Decision rule:</strong> Reject H₀ if F calculated &gt; F critical. ANOVA is always right-tailed. F cannot be negative.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- QUICK REFERENCE CARD -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page-break"></div>
+<div class="chapter-header">
+  <div class="chapter-number">Chapter 10</div>
+  <div class="chapter-title">Quick Reference Card</div>
+  <div class="chapter-desc">Every formula, decision rule, and critical value at a glance</div>
+</div>
+
+<div class="qr-box">
+  <div class="qr-title">All Formulas</div>
+  <div class="qr-row"><div class="qr-key">Pearson's r</div><div class="qr-val">Σ(x−x̄)(y−ȳ) / √[Σ(x−x̄)²·Σ(y−ȳ)²]</div></div>
+  <div class="qr-row"><div class="qr-key">Spearman's ρ</div><div class="qr-val">1 − 6Σd² / n(n²−1)</div></div>
+  <div class="qr-row"><div class="qr-key">byx</div><div class="qr-val">Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²</div></div>
+  <div class="qr-row"><div class="qr-key">bxy</div><div class="qr-val">Σ(x−x̄)(y−ȳ) / Σ(y−ȳ)²</div></div>
+  <div class="qr-row"><div class="qr-key">Z-test (means)</div><div class="qr-val">(x̄ − μ₀) / (σ/√n)</div></div>
+  <div class="qr-row"><div class="qr-key">Z-test (proportions)</div><div class="qr-val">(p̂ − p₀) / √(p₀q₀/n)</div></div>
+  <div class="qr-row"><div class="qr-key">t-test (one sample)</div><div class="qr-val">(x̄ − μ₀) / (s/√n) &nbsp;|&nbsp; df=n−1</div></div>
+  <div class="qr-row"><div class="qr-key">t-test (two sample)</div><div class="qr-val">(x̄₁−x̄₂) / Sp√(1/n₁+1/n₂) &nbsp;|&nbsp; df=n₁+n₂−2</div></div>
+  <div class="qr-row"><div class="qr-key">Paired t-test</div><div class="qr-val">d̄ / (Sd/√n) &nbsp;|&nbsp; df=n−1</div></div>
+  <div class="qr-row"><div class="qr-key">F (ANOVA)</div><div class="qr-val">MSC / MSE &nbsp;|&nbsp; df1=c−1, df2=c(r−1)</div></div>
+  <div class="qr-row"><div class="qr-key">Chi-square</div><div class="qr-val">Σ(O−E)²/E &nbsp;|&nbsp; GoF: df=k−1 &nbsp;|&nbsp; Ind: df=(r−1)(c−1)</div></div>
+  <div class="qr-row"><div class="qr-key">Standard error</div><div class="qr-val">σ/√n (Z-test) &nbsp;|&nbsp; s/√n (t-test)</div></div>
+  <div class="qr-row"><div class="qr-key">Sample SD (s)</div><div class="qr-val">√[Σ(x−x̄)² / (n−1)]</div></div>
+</div>
+
+<div class="qr-box" style="margin-top:20px;">
+  <div class="qr-title">Critical Values — Most Common</div>
+  <div class="qr-row"><div class="qr-key">Z, α=0.05, two-tailed</div><div class="qr-val">±1.96</div></div>
+  <div class="qr-row"><div class="qr-key">Z, α=0.01, two-tailed</div><div class="qr-val">±2.576</div></div>
+  <div class="qr-row"><div class="qr-key">Z, α=0.05, one-tailed</div><div class="qr-val">±1.645</div></div>
+  <div class="qr-row"><div class="qr-key">t, df=9, α=0.05, two-tailed</div><div class="qr-val">2.262</div></div>
+  <div class="qr-row"><div class="qr-key">t, df=25, α=0.05, one-tailed</div><div class="qr-val">1.708</div></div>
+  <div class="qr-row"><div class="qr-key">χ², df=1, α=0.05</div><div class="qr-val">3.841</div></div>
+  <div class="qr-row"><div class="qr-key">χ², df=3, α=0.05</div><div class="qr-val">7.815</div></div>
+  <div class="qr-row"><div class="qr-key">χ², df=5, α=0.05</div><div class="qr-val">11.07</div></div>
+  <div class="qr-row"><div class="qr-key">F, df1=2, df2=9, α=0.05</div><div class="qr-val">4.26</div></div>
+  <div class="qr-row"><div class="qr-key">F, df1=2, df2=12, α=0.05</div><div class="qr-val">3.88</div></div>
+</div>
+
+<h2>Decision Rules — Master Summary</h2>
+<div class="tbl-wrap">
+<table>
+  <tr><th>Test</th><th>When to use</th><th>Reject H₀ if</th><th>Accept H₀ if</th></tr>
+  <tr><td><strong>Z-test</strong></td><td>σ known, n≥30</td><td>|Z calc| &gt; Z critical</td><td>|Z calc| ≤ Z critical</td></tr>
+  <tr><td><strong>t-test (one)</strong></td><td>σ unknown, n&lt;30</td><td>|t calc| &gt; t critical</td><td>|t calc| ≤ t critical</td></tr>
+  <tr><td><strong>t-test (two)</strong></td><td>Two independent groups</td><td>|t calc| &gt; t critical</td><td>|t calc| ≤ t critical</td></tr>
+  <tr><td><strong>Paired t</strong></td><td>Same subjects, before/after</td><td>|t calc| &gt; t critical</td><td>|t calc| ≤ t critical</td></tr>
+  <tr><td><strong>ANOVA</strong></td><td>3+ groups, compare means</td><td>F calc &gt; F critical</td><td>F calc ≤ F critical</td></tr>
+  <tr><td><strong>Chi-square GoF</strong></td><td>Fit to distribution</td><td>χ² calc &gt; χ² critical</td><td>χ² calc ≤ χ² critical</td></tr>
+  <tr><td><strong>Chi-square Ind</strong></td><td>Independence of attributes</td><td>χ² calc &gt; χ² critical</td><td>χ² calc ≤ χ² critical</td></tr>
+</table>
+</div>
+
+<h2>Common Exam Traps — Never Forget</h2>
+<div class="card-grid">
+  <div class="card card-red">
+    <div class="card-title">Variance ≠ SD</div>
+    <div class="card-body">If problem says "variance = 4", then σ = √4 = 2. Always square root before using in formula.</div>
+  </div>
+  <div class="card card-red">
+    <div class="card-title">SE = s/√n not s/√(n−1)</div>
+    <div class="card-body">n−1 only appears inside the s formula. Once s is calculated, always divide by √n for SE.</div>
+  </div>
+  <div class="card card-amber">
+    <div class="card-title">No α given → assume 0.05</div>
+    <div class="card-body">State this assumption explicitly: "Since no significance level is given, we assume α = 0.05"</div>
+  </div>
+  <div class="card card-amber">
+    <div class="card-title">Two-tailed: use |Z| or |t|</div>
+    <div class="card-body">Always take absolute value before comparing to critical value in two-tailed tests. Z = −4.2 still rejects if critical = 1.96.</div>
+  </div>
+  <div class="card card-purple">
+    <div class="card-title">SSE = SST − SSC</div>
+    <div class="card-body">In ANOVA, never compute SSE directly. Always derive it by subtraction. Verify: SSC + SSE = SST.</div>
+  </div>
+  <div class="card card-purple">
+    <div class="card-title">Chi-square verify</div>
+    <div class="card-body">Check: ΣO = ΣE and Σ(O−E) = 0. If either fails, recheck your expected values.</div>
+  </div>
+</div>
+
+<div class="big-spacer"></div>
+
+<div style="text-align:center;padding:40px;background:var(--ink);border-radius:16px;color:white;">
+  <div style="font-family:'Crimson Pro',serif;font-size:36px;font-weight:700;margin-bottom:8px;">You've got this.</div>
+  <div style="color:#94a3b8;font-size:15px;">Every formula. Every concept. Every trap. All in one place.</div>
+  <div style="margin-top:20px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+    <div style="background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.3);color:#93c5fd;padding:6px 16px;border-radius:8px;font-size:13px;">Correlation ✓</div>
+    <div style="background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.3);color:#93c5fd;padding:6px 16px;border-radius:8px;font-size:13px;">Regression ✓</div>
+    <div style="background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.3);color:#93c5fd;padding:6px 16px;border-radius:8px;font-size:13px;">Z-Test ✓</div>
+    <div style="background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.3);color:#93c5fd;padding:6px 16px;border-radius:8px;font-size:13px;">t-Test ✓</div>
+    <div style="background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.3);color:#93c5fd;padding:6px 16px;border-radius:8px;font-size:13px;">ANOVA ✓</div>
+    <div style="background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.3);color:#93c5fd;padding:6px 16px;border-radius:8px;font-size:13px;">Chi-Square ✓</div>
+  </div>
+</div>
+
+</div><!-- end container -->
+</body>
+</html>
